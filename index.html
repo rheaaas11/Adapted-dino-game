@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sombr Stomper</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel" aria-label="Sombr Stomper game">
+        <header class="topbar">
+          <div>
+            <h1>Sombr Stomper</h1>
+            <p>Jump hats, birds, stacks, and rogue Sombrs. Hit one and the head goes boom.</p>
+          </div>
+          <div class="scoreboard" aria-live="polite">
+            <span>Score <strong id="score">0</strong></span>
+            <span>Best <strong id="bestScore">0</strong></span>
+          </div>
+        </header>
+
+        <div class="stage-wrap">
+          <canvas id="gameCanvas" width="1200" height="520" aria-label="Sombr Stomper runner canvas"></canvas>
+          <div class="overlay" id="overlay">
+            <p id="statusText">Press Space to stomp.</p>
+            <button id="startButton" type="button">Start</button>
+          </div>
+        </div>
+
+        <footer class="controls">
+          <button id="jumpButton" class="primary-action" type="button" title="Jump">
+            <span aria-hidden="true">↑</span>
+            Jump
+          </button>
+          <button id="restartButton" type="button" title="Restart">
+            <span aria-hidden="true">↻</span>
+            Restart
+          </button>
+
+          <label class="asset-control">
+            <span>Head image</span>
+            <input id="playerUpload" type="file" accept="image/*" />
+          </label>
+          <label class="asset-control">
+            <span>Custom Sombr obstacles</span>
+            <input id="obstacleUpload" type="file" accept="image/*" multiple />
+            <output id="obstacleCount">0 custom pics loaded</output>
+          </label>
+          <button id="clearObstaclesButton" type="button" title="Clear custom obstacle images">
+            <span aria-hidden="true">×</span>
+            Clear pics
+          </button>
+          <label class="asset-control music-control">
+            <span>Background music</span>
+            <input id="musicUpload" type="file" accept="audio/*" multiple />
+            <output id="musicStatus">No song loaded</output>
+          </label>
+          <button id="musicButton" type="button" title="Play or pause background music">
+            <span aria-hidden="true">♪</span>
+            Play music
+          </button>
+          <button id="nextMusicButton" type="button" title="Skip to next song">
+            <span aria-hidden="true">»</span>
+            Next
+          </button>
+          <label class="asset-control volume-control">
+            <span>Volume</span>
+            <input id="volumeSlider" type="range" min="0" max="100" value="42" />
+          </label>
+        </footer>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
